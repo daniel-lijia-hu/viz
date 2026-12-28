@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Anàlisi de Mercat ILI · Canadà</title>
   <style>
-    /* VARIABLES DE COLORS CORPORATIUS (Pots ajustar-los als exactes de l'empresa) */
     :root {
       --corp-blue-dark: #0b2545;   /* Blau marí corporatiu (fons i capçaleres) */
       --corp-blue-mid: #134074;    /* Blau secundari */
@@ -24,7 +23,6 @@
       line-height: 1.6;
     }
 
-    /* BARRA CORPORATIVA SUPERIOR FIXA */
     nav {
       position: fixed;
       top: 0;
@@ -62,7 +60,6 @@
       border-radius: 20px;
     }
 
-    /* PORTADA EXECUTIVA */
     header {
       min-height: 92vh;
       display: flex;
@@ -96,7 +93,6 @@
       margin-bottom: 3rem;
     }
 
-    /* TARGETES DE KPI A LA PORTADA */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -130,7 +126,6 @@
       opacity: 0.75;
     }
 
-    /* CONTENIDOR SCROLLYTELLING */
     .scrolly-container {
       display: flex;
       max-width: 1350px;
@@ -180,7 +175,6 @@
       margin-bottom: 0.8rem;
     }
 
-    /* COLUMNA DRETA: GRÀFIC FIX */
     .chart-column {
       width: 62%;
       position: sticky;
@@ -218,7 +212,6 @@
       to { opacity: 1; }
     }
 
-    /* PEU DE PÀGINA / FULL DE RUTA COMERCIAL */
     footer {
       background: var(--corp-blue-dark);
       color: white;
@@ -267,7 +260,6 @@
 </head>
 <body>
 
-  <!-- BARRA SUPERIOR CORPORATIVA -->
   <nav>
     <div class="brand">
       <span class="brand-badge"></span>
@@ -276,13 +268,11 @@
     <div class="nav-meta">Estudi de Mercat · Canadà (2026)</div>
   </nav>
 
-  <!-- PORTADA -->
   <header>
     <span class="header-kicker">Oportunitat Estratègica · Inspeccions ILI</span>
     <h1>Potencial de futures inspeccions en línia al Canadà</h1>
     <p>Anàlisi quantitativa de la xarxa de transport de gas i líquids, patologies crítiques i priorització comercial per operador.</p>
     
-    <!-- TARGETES DE RESUM EXECUTIU -->
     <div class="kpi-grid">
       <div class="kpi-card">
         <span class="kpi-value">66.650 km</span>
@@ -301,7 +291,6 @@
     <div class="scroll-hint">↓ Fes scroll per explorar l'anàlisi</div>
   </header>
 
-  <!-- SCROLLYTELLING -->
   <main class="scrolly-container">
     
     <div class="steps-column">
@@ -344,24 +333,16 @@
 
     </div>
 
-    <!-- GRÀFICS FLOURISH -->
     <div class="chart-column">
-      <!-- Gràfic 1 -->
       <div id="chart-1" class="chart-wrapper active">
         <iframe src="https://flo.uri.sh/visualisation/31337847/embed" title="Gràfic 1" scrolling="no"></iframe>
       </div>
-
-      <!-- Gràfic 2 -->
       <div id="chart-2" class="chart-wrapper">
         <iframe src="https://flo.uri.sh/visualisation/31337898/embed" title="Gràfic 2" scrolling="no"></iframe>
       </div>
-
-      <!-- Gràfic 3 -->
       <div id="chart-3" class="chart-wrapper">
         <iframe src="https://flo.uri.sh/visualisation/31337943/embed" title="Gràfic 3" scrolling="no"></iframe>
       </div>
-
-      <!-- Gràfic 4 (El teu gràfic 31338226 ja configurat!) -->
       <div id="chart-4" class="chart-wrapper">
         <iframe src="https://flo.uri.sh/visualisation/31338226/embed" title="Gràfic 4" scrolling="no"></iframe>
       </div>
@@ -369,7 +350,6 @@
 
   </main>
 
-  <!-- PEU DE PÀGINA EXECUTIU -->
   <footer>
     <div class="footer-content">
       <h2>Full de ruta comercial recomanat</h2>
