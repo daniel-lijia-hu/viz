@@ -212,20 +212,30 @@
       to { opacity: 1; }
     }
 
-    footer {
-      background: var(--corp-blue-dark);
-      color: white;
+        footer {
+      position: relative;
+      z-index: 10;
+      background-color: #0b2545;
+      color: #ffffff;
       padding: 5rem 2rem;
-      border-top: 5px solid var(--corp-green);
+      border-top: 5px solid #10b981;
+      clear: both;
     }
     .footer-content {
       max-width: 1000px;
       margin: 0 auto;
       text-align: center;
     }
-    footer h2 { font-size: 2rem; margin-bottom: 1rem; }
-    footer > .footer-content > p { color: #cbd5e1; max-width: 650px; margin: 0 auto 2.5rem auto; }
-    
+    footer h2 { 
+      font-size: 2rem; 
+      margin-bottom: 1rem; 
+      color: #ffffff;
+    }
+    footer .footer-content > p { 
+      color: #cbd5e1; 
+      max-width: 650px; 
+      margin: 0 auto 2.5rem auto; 
+    }
     .action-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -234,18 +244,24 @@
       margin-bottom: 3rem;
     }
     .action-box {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.08);
       padding: 1.5rem;
       border-radius: 8px;
-      border-top: 3px solid var(--corp-green);
+      border-top: 3px solid #10b981;
     }
-    .action-box h3 { font-size: 1.1rem; margin-bottom: 0.5rem; color: white; }
-    .action-box p { font-size: 0.92rem; color: #94a3b8; }
-
+    .action-box h3 { 
+      font-size: 1.1rem; 
+      margin-bottom: 0.5rem; 
+      color: #10b981; 
+    }
+    .action-box p { 
+      font-size: 0.95rem; 
+      color: #e2e8f0; 
+    }
     .credits {
       font-size: 0.85rem;
-      color: #64748b;
-      border-top: 1px solid rgba(255,255,255,0.1);
+      color: #94a3b8;
+      border-top: 1px solid rgba(255,255,255,0.15);
       padding-top: 1.5rem;
     }
 
