@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Potencial d'Inspeccions ILI al Canadà</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #1e293b;
+      background-color: #f8fafc;
+      line-height: 1.6;
+    }
+
+    /* Capçalera inicial (Portada) */
+    header {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: white;
+    }
+    header h1 { font-size: 3rem; max-width: 800px; margin-bottom: 1rem; }
+    header p { font-size: 1.25rem; color: #cbd5e1; max-width: 650px; }
+    .scroll-hint { margin-top: 3rem; font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.7; }
+
+    /* Contenidor Scrollytelling */
+    .scrolly-container {
+      display: flex;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 2rem;
+      gap: 3rem;
+    }
+
+    /* Columna esquerra: Textos que fan scroll */
+    .steps-column {
+      width: 40%;
+      padding-bottom: 20vh;
+    }
+    .step {
+      min-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0.3;
+      transition: opacity 0.4s ease;
+    }
+    .step.active {
+      opacity: 1;
+    }
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+      border-left: 5px solid #2563eb;
+    }
+    .step-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #2563eb;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .card h2 { font-size: 1.5rem; margin-bottom: 1rem; color: #0f172a; }
+    .card p { font-size: 1.05rem; color: #475569; margin-bottom: 0.8rem; }
+
+    /* Columna dreta: Gràfic fix (Sticky) */
+    .chart-column {
+      width: 60%;
+      position: sticky;
+      top: 10vh;
+      height: 80vh;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .chart-wrapper {
+      width: 100%;
+      height: 100%;
+      display: none;
+    }
+    .chart-wrapper.active {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Peu de pàgina / Conclusions */
+    footer {
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+    footer h2 { margin-bottom: 1rem; }
+    footer p { color: #94a3b8; max-width: 600px; margin: 0 auto; }
+
+    /* Adaptació mòbil */
+    @media (max-width: 900px) {
+      .scrolly-container { flex-direction: column; }
+      .steps-column, .chart-column { width: 100%; }
+      .chart-column { position: relative; top: 0; height: 500px; }
+      .step { min-height: auto; margin-bottom: 2rem; opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Potencial de futures inspeccions ILI al Canadà</h1>
+    <p>Anàlisi de la xarxa de gasoductes i oleoductes, tipologies de fallada i oportunitats comercials per operador.</p>
+    <div class="scroll-hint">↓ Fes scroll per explorar les dades</div>
+  </header>
+
+  <main class="scrolly-container">
+    
+    <!-- COLUMNA ESQUERRA: NARRATIVA -->
+    <div class="steps-column">
+      
+      <div class="step active" data-chart="chart-1">
+        <div class="card">
+          <span class="step-tag">01 · Dimensió del mercat</span>
+          <h2>Una xarxa massiva amb un alt percentatge d'incidències</h2>
+          <p>El Canadà compta amb més de <strong>66.650 km de gasoductes</strong> i <strong>34.700 km de línies de líquids</strong> operatius.</p>
+          <p>Prop de la meitat del quilometratge de gas (46%) pertany a sistemes que ja han registrat incidències històriques, evidenciant una necessitat clara de manteniment preventiu.</p>
+        </div>
+      </div>
+
+      <div class="step" data-chart="chart-2">
+        <div class="card">
+          <span class="step-tag">02 · El problema tècnic</span>
+          <h2>La corrosió i els defectes concentren el risc prevenible</h2>
+          <p>Dins els gasoductes, la <strong>corrosió, les esquerdes i el deteriorament estructural</strong> sumen 365 incidents registrats.</p>
+          <p>Aquestes patologies són precisament l'objectiu principal de les eines d'inspecció en línia (<strong>ILI / smart pigs</strong>), fet que valida l'encaix tecnològic de la nostra solució.</p>
+        </div>
+      </div>
+
+      <div class="step" data-chart="chart-3">
+        <div class="card">
+          <span class="step-tag">03 · Priorització per enginyeria</span>
+          <h2>Les canonades ERW multipliquen la densitat d'incidents</h2>
+          <p>En analitzar les línies afectades per corrosió, les canonades soldades per resistència elèctrica (<strong>ERW</strong>) presenten una mediana de <strong>44,5 incidents per cada 1.000 km</strong>, enfront dels 3,1 de les <strong>DSAW</strong>.</p>
+          <p>Aquesta diferència és estadísticament significativa (<em>p</em> = 0,0015) i permet prioritzar les campanyes d'inspecció.</p>
+        </div>
+      </div>
+
+      <div class="step" data-chart="chart-4">
+        <div class="card">
+          <span class="step-tag">04 · Oportunitat comercial</span>
+          <h2>Quatre gegants concentren el mercat objectiu de Gas</h2>
+          <p>En creuar les incidències amb els propietaris de la infraestructura, <strong>TC Energy, Enbridge, SaskEnergy i Pembina</strong> concentren la gran majoria dels quilòmetres de gas en risc.</p>
+          <p>Focalitzar l'estratègia comercial en aquests quatre operadors maximitza el retorn de l'esforç de prospecció.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- COLUMNA DRETA: GRÀFICS FLOURISH -->
+    <div class="chart-column">
+      
+      <!-- Gràfic 1 -->
+      <div id="chart-1" class="chart-wrapper active">
+        <div class="flourish-embed" data-src="visualisation/ID_GRAFIC_1" data-height="100%">
+          <script src="https://flourish.studio"></script>
+        </div>
+      </div>
+
+      <!-- Gràfic 2 -->
+      <div id="chart-2" class="chart-wrapper">
+        <div class="flourish-embed" data-src="visualisation/ID_GRAFIC_2" data-height="100%">
+          <script src="https://flourish.studio"></script>
+        </div>
+      </div>
+
+      <!-- Gràfic 3 -->
+      <div id="chart-3" class="chart-wrapper">
+        <div class="flourish-embed" data-src="visualisation/ID_GRAFIC_3" data-height="100%">
+          <script src="https://flourish.studio"></script>
+        </div>
+      </div>
+
+      <!-- Gràfic 4 -->
+      <div id="chart-4" class="chart-wrapper active">
+        <div class="flourish-embed flourish-chart" data-src="visualisation/31338226" data-height="100%"></div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer>
+    <h2>Conclusió i següents passos</h2>
+    <p>Prioritzar l'oferta d'inspeccions ILI en gasoductes ERW operats per TC Energy, Enbridge, SaskEnergy i Pembina.</p>
+  </footer>
+
+  <!-- SCRIPT PER DETECTAR L'SCROLL I CANVIAR EL GRÀFIC -->
+  <script>
+    const steps = document.querySelectorAll('.step');
+    const charts = document.querySelectorAll('.chart-wrapper');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          // Activa la targeta de text actual
+          steps.forEach(s => s.classList.remove('active'));
+          entry.target.classList.add('active');
+
+          // Mostra el gràfic corresponent
+          const targetChartId = entry.target.getAttribute('data-chart');
+          charts.forEach(c => {
+            c.classList.remove('active');
+            if (c.id === targetChartId) {
+              c.classList.add('active');
+            }
+          });
+        }
+      });
+    }, {
+      threshold: 0.6 // Canvia quan el 60% de la targeta és visible
+    });
+
+    steps.forEach(step => observer.observe(step));
+  </script>
+
+</body>
+</html>
