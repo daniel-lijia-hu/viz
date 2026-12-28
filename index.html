@@ -13,9 +13,9 @@
       line-height: 1.6;
     }
 
-    /* Capçalera inicial (Portada) */
+    /* Portada */
     header {
-      min-height: 85vh;
+      min-height: 80vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -25,8 +25,8 @@
       background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
       color: white;
     }
-    header h1 { font-size: 3rem; max-width: 800px; margin-bottom: 1rem; }
-    header p { font-size: 1.25rem; color: #cbd5e1; max-width: 650px; }
+    header h1 { font-size: 2.8rem; max-width: 800px; margin-bottom: 1rem; }
+    header p { font-size: 1.2rem; color: #cbd5e1; max-width: 650px; }
     .scroll-hint { margin-top: 3rem; font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.7; }
 
     /* Contenidor Scrollytelling */
@@ -38,11 +38,8 @@
       gap: 3rem;
     }
 
-    /* Columna esquerra: Textos que fan scroll */
-    .steps-column {
-      width: 40%;
-      padding-bottom: 20vh;
-    }
+    /* Columna esquerra: Textos */
+    .steps-column { width: 40%; padding-bottom: 15vh; }
     .step {
       min-height: 85vh;
       display: flex;
@@ -51,9 +48,7 @@
       opacity: 0.3;
       transition: opacity 0.4s ease;
     }
-    .step.active {
-      opacity: 1;
-    }
+    .step.active { opacity: 1; }
     .card {
       background: white;
       padding: 2rem;
@@ -69,7 +64,7 @@
       margin-bottom: 0.5rem;
       display: block;
     }
-    .card h2 { font-size: 1.5rem; margin-bottom: 1rem; color: #0f172a; }
+    .card h2 { font-size: 1.45rem; margin-bottom: 1rem; color: #0f172a; }
     .card p { font-size: 1.05rem; color: #475569; margin-bottom: 0.8rem; }
 
     /* Columna dreta: Gràfic fix (Sticky) */
@@ -86,21 +81,29 @@
       align-items: center;
       justify-content: center;
     }
+
     .chart-wrapper {
       width: 100%;
       height: 100%;
       display: none;
     }
     .chart-wrapper.active {
-      display: block;
-      animation: fadeIn 0.5s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.4s ease;
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    .chart-wrapper iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
     }
 
-    /* Peu de pàgina / Conclusions */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
     footer {
       background: #0f172a;
       color: white;
@@ -110,7 +113,6 @@
     footer h2 { margin-bottom: 1rem; }
     footer p { color: #94a3b8; max-width: 600px; margin: 0 auto; }
 
-    /* Adaptació mòbil */
     @media (max-width: 900px) {
       .scrolly-container { flex-direction: column; }
       .steps-column, .chart-column { width: 100%; }
@@ -137,7 +139,7 @@
           <span class="step-tag">01 · Dimensió del mercat</span>
           <h2>Una xarxa massiva amb un alt percentatge d'incidències</h2>
           <p>El Canadà compta amb més de <strong>66.650 km de gasoductes</strong> i <strong>34.700 km de línies de líquids</strong> operatius.</p>
-          <p>Prop de la meitat del quilometratge de gas (46%) pertany a sistemes que ja han registrat incidències històriques, evidenciant una necessitat clara de manteniment preventiu.</p>
+          <p>Prop de la meitat del quilometratge de gas (46%) pertany a sistemes que ja han registrat incidències històriques.</p>
         </div>
       </div>
 
@@ -146,7 +148,7 @@
           <span class="step-tag">02 · El problema tècnic</span>
           <h2>La corrosió i els defectes concentren el risc prevenible</h2>
           <p>Dins els gasoductes, la <strong>corrosió, les esquerdes i el deteriorament estructural</strong> sumen 365 incidents registrats.</p>
-          <p>Aquestes patologies són precisament l'objectiu principal de les eines d'inspecció en línia (<strong>ILI / smart pigs</strong>), fet que valida l'encaix tecnològic de la nostra solució.</p>
+          <p>Aquestes patologies són l'objectiu principal de les eines d'inspecció en línia (<strong>ILI</strong>).</p>
         </div>
       </div>
 
@@ -154,8 +156,7 @@
         <div class="card">
           <span class="step-tag">03 · Priorització per enginyeria</span>
           <h2>Les canonades ERW multipliquen la densitat d'incidents</h2>
-          <p>En analitzar les línies afectades per corrosió, les canonades soldades per resistència elèctrica (<strong>ERW</strong>) presenten una mediana de <strong>44,5 incidents per cada 1.000 km</strong>, enfront dels 3,1 de les <strong>DSAW</strong>.</p>
-          <p>Aquesta diferència és estadísticament significativa (<em>p</em> = 0,0015) i permet prioritzar les campanyes d'inspecció.</p>
+          <p>Les canonades soldades per resistència elèctrica (<strong>ERW</strong>) presenten una mediana de <strong>44,5 incidents per cada 1.000 km</strong>, enfront dels 3,1 de les <strong>DSAW</strong> (<em>p</em> = 0,0015).</p>
         </div>
       </div>
 
@@ -163,40 +164,34 @@
         <div class="card">
           <span class="step-tag">04 · Oportunitat comercial</span>
           <h2>Quatre gegants concentren el mercat objectiu de Gas</h2>
-          <p>En creuar les incidències amb els propietaris de la infraestructura, <strong>TC Energy, Enbridge, SaskEnergy i Pembina</strong> concentren la gran majoria dels quilòmetres de gas en risc.</p>
+          <p><strong>TC Energy, Enbridge, SaskEnergy i Pembina</strong> concentren la gran majoria dels quilòmetres de gas en risc.</p>
           <p>Focalitzar l'estratègia comercial en aquests quatre operadors maximitza el retorn de l'esforç de prospecció.</p>
         </div>
       </div>
 
     </div>
 
-    <!-- COLUMNA DRETA: GRÀFICS FLOURISH -->
+    <!-- COLUMNA DRETA: GRÀFICS FLOURISH AMB IFRAME -->
     <div class="chart-column">
       
       <!-- Gràfic 1 -->
       <div id="chart-1" class="chart-wrapper active">
-        <div class="flourish-embed" data-src="visualisation/31337847" data-height="100%">
-          <script src="https://flourish.studio"></script>
-        </div>
+        <iframe src="https://uri.sh" title="Gràfic 1" scrolling="no"></iframe>
       </div>
 
       <!-- Gràfic 2 -->
       <div id="chart-2" class="chart-wrapper">
-        <div class="flourish-embed" data-src="visualisation/ID_GRAFIC_2" data-height="100%">
-          <script src="https://flourish.studio"></script>
-        </div>
+        <iframe src="https://uri.sh" title="Gràfic 2" scrolling="no"></iframe>
       </div>
 
       <!-- Gràfic 3 -->
       <div id="chart-3" class="chart-wrapper">
-        <div class="flourish-embed" data-src="visualisation/ID_GRAFIC_3" data-height="100%">
-          <script src="https://flourish.studio"></script>
-        </div>
+        <iframe src="https://uri.sh" title="Gràfic 3" scrolling="no"></iframe>
       </div>
 
-      <!-- Gràfic 4 -->
-      <div id="chart-4" class="chart-wrapper active">
-        <div class="flourish-embed flourish-chart" data-src="visualisation/31338226" data-height="100%"></div>
+      <!-- Gràfic 4 (El teu gràfic 31338226 ja configurat!) -->
+      <div id="chart-4" class="chart-wrapper">
+        <iframe src="https://uri.sh" title="Gràfic 4" scrolling="no"></iframe>
       </div>
 
     </div>
@@ -208,7 +203,6 @@
     <p>Prioritzar l'oferta d'inspeccions ILI en gasoductes ERW operats per TC Energy, Enbridge, SaskEnergy i Pembina.</p>
   </footer>
 
-  <!-- SCRIPT PER DETECTAR L'SCROLL I CANVIAR EL GRÀFIC -->
   <script>
     const steps = document.querySelectorAll('.step');
     const charts = document.querySelectorAll('.chart-wrapper');
@@ -216,11 +210,9 @@
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          // Activa la targeta de text actual
           steps.forEach(s => s.classList.remove('active'));
           entry.target.classList.add('active');
 
-          // Mostra el gràfic corresponent
           const targetChartId = entry.target.getAttribute('data-chart');
           charts.forEach(c => {
             c.classList.remove('active');
@@ -230,9 +222,7 @@
           });
         }
       });
-    }, {
-      threshold: 0.6 // Canvia quan el 60% de la targeta és visible
-    });
+    }, { threshold: 0.5 });
 
     steps.forEach(step => observer.observe(step));
   </script>
