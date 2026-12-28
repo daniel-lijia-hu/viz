@@ -3,79 +3,193 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Potencial d'Inspeccions ILI al Canadà</title>
+  <title>Anàlisi de Mercat ILI · Canadà</title>
   <style>
+    /* VARIABLES DE COLORS CORPORATIUS (Pots ajustar-los als exactes de l'empresa) */
+    :root {
+      --corp-blue-dark: #0b2545;   /* Blau marí corporatiu (fons i capçaleres) */
+      --corp-blue-mid: #134074;    /* Blau secundari */
+      --corp-green: #10b981;       /* Verd corporatiu (accents, etiquetes i vores) */
+      --corp-green-dark: #059669;  /* Verd fosc per a textos destacats */
+      --bg-light: #f1f5f9;         /* Gris molt suau de fons */
+      --text-main: #1e293b;
+      --text-muted: #475569;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      color: #1e293b;
-      background-color: #f8fafc;
+      color: var(--text-main);
+      background-color: var(--bg-light);
       line-height: 1.6;
     }
 
-    /* Portada */
+    /* BARRA CORPORATIVA SUPERIOR FIXA */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0.9rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--corp-blue-dark);
+      letter-spacing: -0.5px;
+    }
+    .brand-badge {
+      width: 12px;
+      height: 12px;
+      background-color: var(--corp-green);
+      border-radius: 3px;
+    }
+    .nav-meta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #e2e8f0;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+    }
+
+    /* PORTADA EXECUTIVA */
     header {
-      min-height: 80vh;
+      min-height: 92vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 2rem;
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      padding: 6rem 2rem 3rem 2rem;
+      background: linear-gradient(135deg, var(--corp-blue-dark) 0%, var(--corp-blue-mid) 100%);
       color: white;
+      border-bottom: 5px solid var(--corp-green);
     }
-    header h1 { font-size: 2.8rem; max-width: 800px; margin-bottom: 1rem; }
-    header p { font-size: 1.2rem; color: #cbd5e1; max-width: 650px; }
-    .scroll-hint { margin-top: 3rem; font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.7; }
+    .header-kicker {
+      color: var(--corp-green);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    header h1 {
+      font-size: 2.9rem;
+      max-width: 850px;
+      margin-bottom: 1.2rem;
+      line-height: 1.2;
+    }
+    header p {
+      font-size: 1.2rem;
+      color: #cbd5e1;
+      max-width: 680px;
+      margin-bottom: 3rem;
+    }
 
-    /* Contenidor Scrollytelling */
+    /* TARGETES DE KPI A LA PORTADA */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 900px;
+      width: 100%;
+      margin-bottom: 3rem;
+    }
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 1.5rem;
+      border-radius: 10px;
+      backdrop-filter: blur(4px);
+    }
+    .kpi-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--corp-green);
+      display: block;
+    }
+    .kpi-label {
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    .scroll-hint {
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    /* CONTENIDOR SCROLLYTELLING */
     .scrolly-container {
       display: flex;
-      max-width: 1300px;
+      max-width: 1350px;
       margin: 0 auto;
-      padding: 2rem;
+      padding: 3rem 2rem;
       gap: 3rem;
     }
 
-    /* Columna esquerra: Textos */
-    .steps-column { width: 40%; padding-bottom: 15vh; }
+    .steps-column { width: 38%; padding-bottom: 15vh; }
     .step {
       min-height: 85vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      opacity: 0.3;
-      transition: opacity 0.4s ease;
+      opacity: 0.25;
+      transition: opacity 0.4s ease, transform 0.4s ease;
     }
-    .step.active { opacity: 1; }
+    .step.active {
+      opacity: 1;
+      transform: translateX(4px);
+    }
     .card {
       background: white;
-      padding: 2rem;
+      padding: 2.2rem;
       border-radius: 12px;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
-      border-left: 5px solid #2563eb;
+      box-shadow: 0 10px 25px -5px rgba(11, 37, 69, 0.08);
+      border-left: 5px solid var(--corp-green);
     }
     .step-tag {
       font-size: 0.8rem;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
-      color: #2563eb;
+      color: var(--corp-green-dark);
       margin-bottom: 0.5rem;
       display: block;
+      letter-spacing: 0.5px;
     }
-    .card h2 { font-size: 1.45rem; margin-bottom: 1rem; color: #0f172a; }
-    .card p { font-size: 1.05rem; color: #475569; margin-bottom: 0.8rem; }
+    .card h2 {
+      font-size: 1.45rem;
+      margin-bottom: 1rem;
+      color: var(--corp-blue-dark);
+      line-height: 1.3;
+    }
+    .card p {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      margin-bottom: 0.8rem;
+    }
 
-    /* Columna dreta: Gràfic fix (Sticky) */
+    /* COLUMNA DRETA: GRÀFIC FIX */
     .chart-column {
-      width: 60%;
+      width: 62%;
       position: sticky;
-      top: 10vh;
-      height: 80vh;
+      top: 12vh;
+      height: 78vh;
       background: white;
       border-radius: 12px;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 10px 25px -5px rgba(11, 37, 69, 0.08);
+      border-top: 4px solid var(--corp-blue-dark);
       padding: 1.5rem;
       display: flex;
       align-items: center;
@@ -104,16 +218,46 @@
       to { opacity: 1; }
     }
 
+    /* PEU DE PÀGINA / FULL DE RUTA COMERCIAL */
     footer {
-      background: #0f172a;
+      background: var(--corp-blue-dark);
       color: white;
-      text-align: center;
-      padding: 4rem 2rem;
+      padding: 5rem 2rem;
+      border-top: 5px solid var(--corp-green);
     }
-    footer h2 { margin-bottom: 1rem; }
-    footer p { color: #94a3b8; max-width: 600px; margin: 0 auto; }
+    .footer-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    footer h2 { font-size: 2rem; margin-bottom: 1rem; }
+    footer > .footer-content > p { color: #cbd5e1; max-width: 650px; margin: 0 auto 2.5rem auto; }
+    
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      text-align: left;
+      margin-bottom: 3rem;
+    }
+    .action-box {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 1.5rem;
+      border-radius: 8px;
+      border-top: 3px solid var(--corp-green);
+    }
+    .action-box h3 { font-size: 1.1rem; margin-bottom: 0.5rem; color: white; }
+    .action-box p { font-size: 0.92rem; color: #94a3b8; }
+
+    .credits {
+      font-size: 0.85rem;
+      color: #64748b;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1.5rem;
+    }
 
     @media (max-width: 900px) {
+      .kpi-grid, .action-grid { grid-template-columns: 1fr; }
       .scrolly-container { flex-direction: column; }
       .steps-column, .chart-column { width: 100%; }
       .chart-column { position: relative; top: 0; height: 500px; }
@@ -123,15 +267,43 @@
 </head>
 <body>
 
+  <!-- BARRA SUPERIOR CORPORATIVA -->
+  <nav>
+    <div class="brand">
+      <span class="brand-badge"></span>
+      <span>[NOM DE L'EMPRESA] · Business Intelligence</span>
+    </div>
+    <div class="nav-meta">Estudi de Mercat · Canadà (2026)</div>
+  </nav>
+
+  <!-- PORTADA -->
   <header>
-    <h1>Potencial de futures inspeccions ILI al Canadà</h1>
-    <p>Anàlisi de la xarxa de gasoductes i oleoductes, tipologies de fallada i oportunitats comercials per operador.</p>
-    <div class="scroll-hint">↓ Fes scroll per explorar les dades</div>
+    <span class="header-kicker">Oportunitat Estratègica · Inspeccions ILI</span>
+    <h1>Potencial de futures inspeccions en línia al Canadà</h1>
+    <p>Anàlisi quantitativa de la xarxa de transport de gas i líquids, patologies crítiques i priorització comercial per operador.</p>
+    
+    <!-- TARGETES DE RESUM EXECUTIU -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-value">66.650 km</span>
+        <span class="kpi-label">Xarxa operativa de Gas al Canadà</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-value">14,5x</span>
+        <span class="kpi-label">Més incidències/km en canonades ERW</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-value">Top 4</span>
+        <span class="kpi-label">Operadors concentren el mercat objectiu</span>
+      </div>
+    </div>
+
+    <div class="scroll-hint">↓ Fes scroll per explorar l'anàlisi</div>
   </header>
 
+  <!-- SCROLLYTELLING -->
   <main class="scrolly-container">
     
-    <!-- COLUMNA ESQUERRA: NARRATIVA -->
     <div class="steps-column">
       
       <div class="step active" data-chart="chart-1">
@@ -139,7 +311,7 @@
           <span class="step-tag">01 · Dimensió del mercat</span>
           <h2>Una xarxa massiva amb un alt percentatge d'incidències</h2>
           <p>El Canadà compta amb més de <strong>66.650 km de gasoductes</strong> i <strong>34.700 km de línies de líquids</strong> operatius.</p>
-          <p>Prop de la meitat del quilometratge de gas (46%) pertany a sistemes que ja han registrat incidències històriques.</p>
+          <p>Prop de la meitat del quilometratge de gas (46%) pertany a sistemes que ja han registrat incidències històriques, evidenciant una necessitat clara de manteniment preventiu.</p>
         </div>
       </div>
 
@@ -148,7 +320,7 @@
           <span class="step-tag">02 · El problema tècnic</span>
           <h2>La corrosió i els defectes concentren el risc prevenible</h2>
           <p>Dins els gasoductes, la <strong>corrosió, les esquerdes i el deteriorament estructural</strong> sumen 365 incidents registrats.</p>
-          <p>Aquestes patologies són l'objectiu principal de les eines d'inspecció en línia (<strong>ILI</strong>).</p>
+          <p>Aquestes patologies són precisament l'objectiu principal de les eines d'inspecció en línia (<strong>ILI</strong>), validant l'encaix tecnològic de la nostra oferta.</p>
         </div>
       </div>
 
@@ -156,7 +328,8 @@
         <div class="card">
           <span class="step-tag">03 · Priorització per enginyeria</span>
           <h2>Les canonades ERW multipliquen la densitat d'incidents</h2>
-          <p>Les canonades soldades per resistència elèctrica (<strong>ERW</strong>) presenten una mediana de <strong>44,5 incidents per cada 1.000 km</strong>, enfront dels 3,1 de les <strong>DSAW</strong> (<em>p</em> = 0,0015).</p>
+          <p>Les canonades soldades per resistència elèctrica (<strong>ERW</strong>) presenten una mediana de <strong>44,5 incidents per cada 1.000 km</strong>, enfront dels 3,1 de les <strong>DSAW</strong>.</p>
+          <p>Aquesta diferència és estadísticament significativa (<em>p</em> = 0,0015) i permet focalitzar la prospecció tècnica.</p>
         </div>
       </div>
 
@@ -165,15 +338,14 @@
           <span class="step-tag">04 · Oportunitat comercial</span>
           <h2>Quatre gegants concentren el mercat objectiu de Gas</h2>
           <p><strong>TC Energy, Enbridge, SaskEnergy i Pembina</strong> concentren la gran majoria dels quilòmetres de gas en risc.</p>
-          <p>Focalitzar l'estratègia comercial en aquests quatre operadors maximitza el retorn de l'esforç de prospecció.</p>
+          <p>Concentrar l'esforç comercial en aquests quatre grups maximitza el retorn de l'activitat de vendes.</p>
         </div>
       </div>
 
     </div>
 
-    <!-- COLUMNA DRETA: GRÀFICS FLOURISH AMB IFRAME -->
+    <!-- GRÀFICS FLOURISH -->
     <div class="chart-column">
-      
       <!-- Gràfic 1 -->
       <div id="chart-1" class="chart-wrapper active">
         <iframe src="https://flo.uri.sh/visualisation/31337847/embed" title="Gràfic 1" scrolling="no"></iframe>
@@ -193,14 +365,35 @@
       <div id="chart-4" class="chart-wrapper">
         <iframe src="https://flo.uri.sh/visualisation/31338226/embed" title="Gràfic 4" scrolling="no"></iframe>
       </div>
-
     </div>
 
   </main>
 
+  <!-- PEU DE PÀGINA EXECUTIU -->
   <footer>
-    <h2>Conclusió i següents passos</h2>
-    <p>Prioritzar l'oferta d'inspeccions ILI en gasoductes ERW operats per TC Energy, Enbridge, SaskEnergy i Pembina.</p>
+    <div class="footer-content">
+      <h2>Full de ruta comercial recomanat</h2>
+      <p>Proposta d'actuació basada en l'evidència històrica del regulador canadenc (CER) i Global Energy Monitor.</p>
+      
+      <div class="action-grid">
+        <div class="action-box">
+          <h3>1. Focus en Gasoductes</h3>
+          <p>Prioritzar el mercat de gas (66.650 km), on es concentra el volum principal d'operadors i incidències de corrosió.</p>
+        </div>
+        <div class="action-box">
+          <h3>2. Segmentació Tècnica ERW</h3>
+          <p>Dirigir l'argumentari d'enginyeria cap a línies amb soldadura ERW, on la taxa de fallada és 14 vegades superior.</p>
+        </div>
+        <div class="action-box">
+          <h3>3. Comptes Clau (ABM)</h3>
+          <p>Dissenyar campanyes específiques per als 4 operadors líders: TC Energy, Enbridge, SaskEnergy i Pembina.</p>
+        </div>
+      </div>
+
+      <div class="credits">
+        Elaborat per Daniel Lijia Hu · Fonts: Canada Energy Regulator (CER) & Global Energy Monitor (GGIT/GOIT)
+      </div>
+    </div>
   </footer>
 
   <script>
